@@ -1,0 +1,51 @@
+{
+  "name": "usage-ledger",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Record Pi model token usage and estimated cost in a local daily JSONL ledger with optional pricing rules.",
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "token-usage",
+    "cost-tracking",
+    "usage-ledger",
+    "pricing-rules"
+  ],
+  "license": "MIT",
+  "author": "FreemanX",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FreemanX/usage-ledger.git"
+  },
+  "homepage": "https://github.com/FreemanX/usage-ledger#readme",
+  "bugs": {
+    "url": "https://github.com/FreemanX/usage-ledger/issues"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "@earendil-works/pi-tui": "*"
+  },
+  "scripts": {
+    "test": "node extensions/lib/pricing.test.mjs && node extensions/lib/usage-ledger.test.mjs && node extensions/lib/usage-ledger-worker.test.mjs && node extensions/lib/append-atomicity.test.mjs && node extensions/usage-ledger.test.mjs"
+  },
+  "files": [
+    "CHANGELOG.md",
+    "extensions/usage-ledger.ts",
+    "extensions/shared/load-lib.ts",
+    "extensions/lib/usage-ledger.mjs",
+    "extensions/lib/usage-ledger-worker.mjs",
+    "extensions/lib/ledger-recompute.mjs",
+    "extensions/lib/pricing.mjs",
+    "docs/pricing.md",
+    "docs/architecture.svg",
+    "docs/screenshot.png"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/usage-ledger.ts"
+    ]
+  }
+}
