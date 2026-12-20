@@ -33,7 +33,9 @@ jobs:
           fi
           echo "Tag $GITHUB_REF_NAME matches package.json version $VERSION"
       - name: Build npm package
-        run: npm pack --pack-destination dist
+        run: |
+          mkdir -p dist
+          npm pack --pack-destination dist
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
