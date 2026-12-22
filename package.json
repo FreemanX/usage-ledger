@@ -1,5 +1,5 @@
 {
-  "name": "usage-ledger",
+  "name": "pi-usage-ledger",
   "version": "1.0.0",
   "type": "module",
   "description": "Record Pi model token usage and estimated cost in a local daily JSONL ledger with optional pricing rules.",
@@ -8,18 +8,18 @@
     "pi-extension",
     "token-usage",
     "cost-tracking",
-    "usage-ledger",
+    "pi-usage-ledger",
     "pricing-rules"
   ],
   "license": "MIT",
   "author": "FreemanX",
   "repository": {
     "type": "git",
-    "url": "https://github.com/FreemanX/usage-ledger.git"
+    "url": "https://github.com/FreemanX/pi-usage-ledger.git"
   },
-  "homepage": "https://github.com/FreemanX/usage-ledger#readme",
+  "homepage": "https://github.com/FreemanX/pi-usage-ledger#readme",
   "bugs": {
-    "url": "https://github.com/FreemanX/usage-ledger/issues"
+    "url": "https://github.com/FreemanX/pi-usage-ledger/issues"
   },
   "engines": {
     "node": ">=22.19.0"
@@ -29,14 +29,14 @@
     "@earendil-works/pi-tui": "*"
   },
   "scripts": {
-    "test": "node extensions/lib/pricing.test.mjs && node extensions/lib/usage-ledger.test.mjs && node extensions/lib/usage-ledger-worker.test.mjs && node extensions/lib/append-atomicity.test.mjs && node extensions/usage-ledger.test.mjs"
+    "test": "node extensions/lib/pricing.test.mjs && node extensions/lib/pi-usage-ledger.test.mjs && node extensions/lib/pi-usage-ledger-worker.test.mjs && node extensions/lib/append-atomicity.test.mjs && node extensions/pi-usage-ledger.test.mjs"
   },
   "files": [
     "CHANGELOG.md",
-    "extensions/usage-ledger.ts",
+    "extensions/pi-usage-ledger.ts",
     "extensions/shared/load-lib.ts",
-    "extensions/lib/usage-ledger.mjs",
-    "extensions/lib/usage-ledger-worker.mjs",
+    "extensions/lib/pi-usage-ledger.mjs",
+    "extensions/lib/pi-usage-ledger-worker.mjs",
     "extensions/lib/ledger-recompute.mjs",
     "extensions/lib/pricing.mjs",
     "docs/pricing.md",
@@ -45,7 +45,7 @@
   ],
   "pi": {
     "extensions": [
-      "./extensions/usage-ledger.ts"
+      "./extensions/pi-usage-ledger.ts"
     ]
   }
 }

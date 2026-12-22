@@ -9,7 +9,7 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 
 const PROCS = 8, EACH = 300;
-const dir = mkdtempSync(join(homedir(), ".usage-ledger-append-test-")); // same filesystem as ~/.pi/pi-usage
+const dir = mkdtempSync(join(homedir(), ".pi-usage-ledger-append-test-")); // same filesystem as ~/.pi/pi-usage
 const file = join(dir, "host.jsonl");
 const writer = `
   const { appendFileSync } = require("node:fs");

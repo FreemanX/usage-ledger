@@ -1,6 +1,6 @@
 /**
  * /usage recompute: re-price stored ledger records with the current pricing.json rules.
- * The only code that rewrites ledger history. Tests: node usage-ledger.test.mjs
+ * The only code that rewrites ledger history. Tests: node pi-usage-ledger.test.mjs
  *
  * - Backup first: every file it changes is copied, unchanged, to
  *   <root>/backup/recompute-<stamp>/<day>/<file> before it is rewritten.
@@ -12,7 +12,7 @@
  */
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { repriceText } from "./usage-ledger.mjs";
+import { repriceText } from "./pi-usage-ledger.mjs";
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const isDir = (p) => { try { return statSync(p).isDirectory(); } catch { return false; } };

@@ -1,8 +1,8 @@
 /**
- * Integration tests for extensions/usage-ledger.ts and extensions/shared/load-lib.ts.
+ * Integration tests for extensions/pi-usage-ledger.ts and extensions/shared/load-lib.ts.
  * Uses Node's built-in module.registerHooks to stub host Pi modules so TypeScript entry points
  * are parsed and exercised in CI with zero external dependencies.
- * Run: node extensions/usage-ledger.test.mjs
+ * Run: node extensions/pi-usage-ledger.test.mjs
  */
 import { registerHooks } from "node:module";
 import { homedir } from "node:os";
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const LIB = join(HERE, "lib");
 
-// Stub Pi host packages before importing extensions/usage-ledger.ts.
+// Stub Pi host packages before importing extensions/pi-usage-ledger.ts.
 let activeLoaders = 0;
 let disposedLoaders = 0;
 globalThis.__usageLedgerTestHooks = {
@@ -109,8 +109,8 @@ const { stageLib, loadLib } = await import("./shared/load-lib.ts");
   }
 }
 
-// 2. usage-ledger.ts: command registration, autocomplete, TUI loader disposal, getEntries(), tilde().
-const { default: registerExtension } = await import("./usage-ledger.ts");
+// 2. pi-usage-ledger.ts: command registration, autocomplete, TUI loader disposal, getEntries(), tilde().
+const { default: registerExtension } = await import("./pi-usage-ledger.ts");
 
 function createMockPi() {
   const events = new Map();

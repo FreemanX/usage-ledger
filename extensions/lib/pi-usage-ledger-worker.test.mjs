@@ -1,6 +1,6 @@
 /**
  * Worker tests: run the real worker process against a temp directory.
- * Run: node usage-ledger-worker.test.mjs. Cases: W4 (read), F1, F2, X1 (unknown subcommand).
+ * Run: node pi-usage-ledger-worker.test.mjs. Cases: W4 (read), F1, F2, X1 (unknown subcommand).
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const WORKER = join(dirname(fileURLToPath(import.meta.url)), "usage-ledger-worker.mjs");
+const WORKER = join(dirname(fileURLToPath(import.meta.url)), "pi-usage-ledger-worker.mjs");
 let pass = 0, fail = 0;
 const failures = [];
 const eq = (label, got, want) => {
@@ -21,7 +21,7 @@ const rec = (n) => JSON.stringify({ n, day: D, kind: "assistant", provider: "p",
 const put = (root, name, content) => { mkdirSync(join(root, "ledger", D), { recursive: true }); writeFileSync(join(root, "ledger", D, name), content); };
 const run = (...args) => spawnSync(process.execPath, [WORKER, ...args], { encoding: "utf8", timeout: 60_000 });
 
-const base = mkdtempSync(join(tmpdir(), "usage-ledger-worker-test-"));
+const base = mkdtempSync(join(tmpdir(), "pi-usage-ledger-worker-test-"));
 try {
   const t1 = join(base, "t1"), t2 = join(base, "t2-missing");
   mkdirSync(t1);
@@ -47,7 +47,7 @@ try {
 
   // X1 unknown command is a usage error and writes nothing
   const x = run("unknown-cmd", join(base, "local"), "host", D);
-  eq("X1 unknown command is a usage error", [x.status, x.stdout, /usage: usage-ledger-worker\.mjs read <root> <day>$/m.test(x.stderr)], [2, "", true]);
+  eq("X1 unknown command is a usage error", [x.status, x.stdout, /usage: pi-usage-ledger-worker\.mjs read <root> <day>$/m.test(x.stderr)], [2, "", true]);
   eq("X1 nothing written", existsSync(join(base, "local")), false);
 } finally {
   rmSync(base, { recursive: true, force: true });

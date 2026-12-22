@@ -1,5 +1,5 @@
 /**
- * Tests for the usage-ledger core. Run: node usage-ledger.test.mjs
+ * Tests for the pi-usage-ledger core. Run: node pi-usage-ledger.test.mjs
  * Cases: L, Z (time zones), A, F, M, R, C (cost and pricing rules), K (recompute), U, T, P, W, X (pi only).
  */
 import { spawnSync } from "node:child_process";
@@ -7,7 +7,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { localDay, localTimeZone, recordFromMessage, recordFromSummaryEntry, summarize, renderDaily, renderPricing, renderModelPrices, sessionUsage, renderSessionUsage, repriceText, ledgerFileName, mergeLedgerFiles, sourcesReport, usageStatusLine, parseUsageArgs, distinctSessions } from "./usage-ledger.mjs";
+import { localDay, localTimeZone, recordFromMessage, recordFromSummaryEntry, summarize, renderDaily, renderPricing, renderModelPrices, sessionUsage, renderSessionUsage, repriceText, ledgerFileName, mergeLedgerFiles, sourcesReport, usageStatusLine, parseUsageArgs, distinctSessions } from "./pi-usage-ledger.mjs";
 import { validatePricing, describeRules, loadPricing } from "./pricing.mjs";
 import { recomputeLedger } from "./ledger-recompute.mjs";
 import { appendFileSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
@@ -74,7 +74,7 @@ eq("L2 user message", recordFromMessage({ role: "user", usage }, meta, at), null
   eq("Z4 default zone is Intl's", localTimeZone(), Intl.DateTimeFormat().resolvedOptions().timeZone);
   eq("Z4 default day uses it", localDay(at), localDay(at, localTimeZone()));
   const probe = (tz) => spawnSync(process.execPath, ["--input-type=module", "-e",
-    `import { localTimeZone, localDay } from ${JSON.stringify(pathToFileURL(join(HERE, "usage-ledger.mjs")).href)};` +
+    `import { localTimeZone, localDay } from ${JSON.stringify(pathToFileURL(join(HERE, "pi-usage-ledger.mjs")).href)};` +
     `process.stdout.write(JSON.stringify([localTimeZone(), localDay(${Date.parse("2026-09-25T06:30:00Z")})]));`],
     { encoding: "utf8", env: { ...process.env, TZ: tz } });
   const syd = probe(SYD), la = probe(LA);
@@ -261,7 +261,7 @@ eq("A1 sanitized host", [ledgerFileName("a/b\\c"), ledgerFileName("..")], ["a_b_
     writeFileSync(f, JSON.stringify({ combine: "multiply", providers: { acme: { rules: [{ name: "plan", multiplier: 0.8 }, { multiplier: 2 }] } } }));
     const p = loadPricing(f);
     const md = renderPricing(p, describeRules(p));
-    eq("U6 combine explained, rule listed, problem shown", [md.includes("Combine: `multiply`"), md.includes("| acme | plan | all models | always | x0.8 | yes |"), md.includes("Problems (invalid rules are ignored):"), md.includes("docs/pricing.md in the usage-ledger package.")], [true, true, true, true]);
+    eq("U6 combine explained, rule listed, problem shown", [md.includes("Combine: `multiply`"), md.includes("| acme | plan | all models | always | x0.8 | yes |"), md.includes("Problems (invalid rules are ignored):"), md.includes("docs/pricing.md in the pi-usage-ledger package.")], [true, true, true, true]);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

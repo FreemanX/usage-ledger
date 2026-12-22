@@ -167,9 +167,9 @@ as `"multipler"` or a misplaced `"combine"` cannot fail silently.
 
 Check the file from a shell (exit 0 when it is clean):
 
-    node ~/.pi/agent/git/github.com/FreemanX/usage-ledger/extensions/lib/pricing.mjs check
+    node ~/.pi/agent/git/github.com/FreemanX/pi-usage-ledger/extensions/lib/pricing.mjs check
 
-(If installed from npm instead of git, use `~/.pi/agent/npm/node_modules/usage-ledger/extensions/lib/pricing.mjs`.)
+(If installed from npm instead of git, use `~/.pi/agent/npm/node_modules/pi-usage-ledger/extensions/lib/pricing.mjs`.)
 
 ## 7. Examples
 

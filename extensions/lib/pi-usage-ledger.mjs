@@ -1,8 +1,8 @@
 /**
- * usage-ledger core: per-model-call records of pi's own calls (tokens, pi's list cost, the cost
+ * pi-usage-ledger core: per-model-call records of pi's own calls (tokens, pi's list cost, the cost
  * after pricing.json rules), local-day grouping (machine time zone, detected at runtime),
  * per-model summaries, file naming, merging and re-pricing ledger files.
- * Tests: node usage-ledger.test.mjs
+ * Tests: node pi-usage-ledger.test.mjs
  */
 
 import { isValidDate, PARTS, priceCall } from "./pricing.mjs";
@@ -314,7 +314,7 @@ export function renderPricing(pricing, described) {
     } else lines.push("No valid rules.");
   }
   if (pricing.problems.length) lines.push("", "Problems (invalid rules are ignored):", ...pricing.problems.map((p) => `- ${p}`));
-  lines.push("", "Format and examples: docs/pricing.md in the usage-ledger package.");
+  lines.push("", "Format and examples: docs/pricing.md in the pi-usage-ledger package.");
   return lines.join("\n") + "\n";
 }
 

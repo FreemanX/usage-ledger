@@ -1,90 +1,283 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="620" viewBox="0 0 1024 620">
-  <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
-    </marker>
-    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#1d4ed8"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="1024" height="620" fill="#f8fafc"/>
-  <rect x="0.5" y="0.5" width="1023" height="619" fill="none" stroke="#cbd5e1"/>
-  <text x="32" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#0f172a">usage-ledger architecture</text>
-  <text x="32" y="66" font-family="system-ui, sans-serif" font-size="13" fill="#475569">Pi extension: record pi model calls in a daily ledger, then report tokens and cost with pricing rules.</text>
-
-  <rect x="32" y="100" width="248" height="170" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="48" y="128" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Pi session</text>
-  <text x="48" y="154" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">model calls in this process</text>
-  <text x="48" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">message_end (assistant)</text>
-  <text x="48" y="194" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">session_compact</text>
-  <text x="48" y="214" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">session_tree (/tree summary)</text>
-  <text x="48" y="234" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">errored and aborted calls too</text>
-  <text x="48" y="254" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">sessionId, host, cwd, agent</text>
-
-  <rect x="320" y="100" width="320" height="170" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="336" y="128" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Extension + worker</text>
-  <text x="336" y="154" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">extensions/usage-ledger.ts</text>
-  <text x="336" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">lib/usage-ledger.mjs records calls</text>
-  <text x="336" y="194" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">lib/pricing.mjs applies rules</text>
-  <text x="336" y="214" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">lib/usage-ledger-worker.mjs</text>
-  <text x="336" y="234" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">  reads ledger via node</text>
-  <text x="336" y="254" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">  kill timeout: 20 s</text>
-
-  <rect x="688" y="100" width="304" height="170" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="704" y="128" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Daily JSONL ledger</text>
-  <text x="704" y="154" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">~/.pi/pi-usage/ledger/</text>
-  <text x="704" y="174" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">  &lt;YYYY-MM-DD&gt;/&lt;host&gt;.jsonl</text>
-  <text x="704" y="194" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">one line per model call:</text>
-  <text x="704" y="214" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">tokens, listCost, cost, pricedBy</text>
-  <text x="704" y="234" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">sessionId, host, ts, day, tz</text>
-  <text x="704" y="254" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">append-only; one file per host/day</text>
-
-  <rect x="32" y="356" width="248" height="176" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="48" y="384" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Pricing rules file</text>
-  <text x="48" y="410" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">~/.pi/agent/pricing.json</text>
-  <text x="48" y="430" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">$PI_CODING_AGENT_DIR when set</text>
-  <text x="48" y="450" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">provider -&gt; rules [ ... ]</text>
-  <text x="48" y="470" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">multiplier (plan/off-peak)</text>
-  <text x="48" y="490" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">rates (promotion prices)</text>
-  <text x="48" y="510" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">combine: first | multiply</text>
-
-  <rect x="320" y="356" width="320" height="176" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="336" y="384" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">/usage report and commands</text>
-  <text x="336" y="410" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">/usage [YYYY-MM-DD]</text>
-  <text x="336" y="430" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">  session cost + per-model day</text>
-  <text x="336" y="450" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">  columns: list cost, cost, rules</text>
-  <text x="336" y="470" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">/usage pricing</text>
-  <text x="336" y="490" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">  model prices + rules + problems</text>
-  <text x="336" y="510" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">/usage recompute &lt;day | all&gt;</text>
-
-  <rect x="688" y="356" width="304" height="176" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="704" y="384" font-family="system-ui, sans-serif" font-size="15" font-weight="700" fill="#0f172a">Recompute safety</text>
-  <text x="704" y="410" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">~/.pi/pi-usage/backup/</text>
-  <text x="704" y="430" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">  recompute-&lt;time&gt;/&lt;day&gt;/&lt;file&gt;</text>
-  <text x="704" y="450" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">copy changed files before rewrite</text>
-  <text x="704" y="470" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">atomic temp file + rename</text>
-  <text x="704" y="490" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">re-check if file grew (3 tries)</text>
-  <text x="704" y="510" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#334155">pre-pricing records: skipped</text>
-
-  <line x1="280" y1="185" x2="318" y2="185" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="300" y="175" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#475569">events</text>
-
-  <line x1="640" y1="185" x2="686" y2="185" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="664" y="175" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#475569">append</text>
-
-  <path d="M 156 356 L 156 310 L 400 310 L 400 272" fill="none" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
-  <text x="184" y="302" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">rules at record time</text>
-
-  <line x1="280" y1="444" x2="318" y2="444" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arrow-accent)"/>
-  <text x="300" y="434" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle" fill="#1d4ed8">rules</text>
-
-  <path d="M 840 272 L 840 310 L 480 310 L 480 354" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <text x="660" y="302" font-family="system-ui, sans-serif" font-size="11" fill="#475569">read day (worker)</text>
-
-  <line x1="840" y1="356" x2="840" y2="272" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="6 4" marker-start="url(#arrow-accent)" marker-end="url(#arrow-accent)"/>
-  <text x="852" y="320" font-family="system-ui, sans-serif" font-size="11" fill="#1d4ed8">recompute rewrite</text>
-
-  <text x="32" y="578" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Days are calendar days in the machine time zone (IANA zone detected at runtime; TZ is honoured).</text>
-  <text x="32" y="598" font-family="system-ui, sans-serif" font-size="12" fill="#475569">Each record keeps pi's list cost, the cost after pricing.json rules, and the rule names that priced it.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="900" viewBox="0 0 1280 900" role="img" aria-label="pi-usage-ledger architecture">
+<defs>
+<marker id="arw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#565f89"/></marker>
+<marker id="arw-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7aa2f7"/></marker>
+</defs>
+<rect x="0" y="0" width="1280" height="900" fill="#1a1b26"/>
+<text x="32" y="44" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">pi-usage-ledger</text>
+<text x="32" y="66" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">Every pi model call becomes one priced JSONL record; /usage reads the day back in a killable node worker.</text>
+<rect x="32" y="96" width="196" height="112" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<rect x="32" y="96" width="196" height="4" rx="2" fill="#bb9af7"/>
+<text x="46" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">Pi session</text>
+<text x="46" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">message_end</text>
+<text x="46" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">session_compact</text>
+<text x="46" y="186" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">session_tree</text>
+<rect x="282" y="96" width="196" height="112" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<rect x="282" y="96" width="196" height="4" rx="2" fill="#7aa2f7"/>
+<text x="296" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">pi-usage-ledger.ts</text>
+<text x="296" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">recordFromMessage /</text>
+<text x="296" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">recordFromSummaryEntry</text>
+<rect x="532" y="96" width="196" height="112" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<rect x="532" y="96" width="196" height="4" rx="2" fill="#9ece6a"/>
+<text x="546" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">ledger/&lt;day&gt;/&lt;host&gt;.jsonl</text>
+<text x="546" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">one line per call,</text>
+<text x="546" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">single-write append</text>
+<rect x="782" y="96" width="196" height="112" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<rect x="782" y="96" width="196" height="4" rx="2" fill="#7dcfff"/>
+<text x="796" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">node worker</text>
+<text x="796" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">read &lt;root&gt; &lt;day&gt;</text>
+<text x="796" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">20 s kill timeout</text>
+<rect x="1032" y="96" width="196" height="112" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<rect x="1032" y="96" width="196" height="4" rx="2" fill="#e0af68"/>
+<text x="1046" y="126" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">/usage report</text>
+<text x="1046" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">session cost +</text>
+<text x="1046" y="168" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">per-model day table</text>
+<line x1="234" y1="152.0" x2="276" y2="152.0" stroke="#565f89" stroke-width="1.6" marker-end="url(#arw)"/>
+<text x="255.0" y="144.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="middle" letter-spacing="0">events</text>
+<line x1="484" y1="152.0" x2="526" y2="152.0" stroke="#565f89" stroke-width="1.6" marker-end="url(#arw)"/>
+<text x="505.0" y="144.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="middle" letter-spacing="0">append</text>
+<line x1="734" y1="152.0" x2="776" y2="152.0" stroke="#565f89" stroke-width="1.6" marker-end="url(#arw)"/>
+<text x="755.0" y="144.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="middle" letter-spacing="0">read</text>
+<line x1="984" y1="152.0" x2="1026" y2="152.0" stroke="#565f89" stroke-width="1.6" marker-end="url(#arw)"/>
+<text x="1005.0" y="144.0" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="middle" letter-spacing="0">merge</text>
+<rect x="282" y="232" width="196" height="66" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<rect x="282" y="232" width="4" height="66" rx="2" fill="#f7768e"/>
+<text x="296" y="258" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">pricing.json (optional)</text>
+<text x="296" y="278" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">rules: multiplier | rates</text>
+<line x1="380.0" y1="228" x2="380.0" y2="212" stroke="#f7768e" stroke-width="1.6" marker-end="url(#arw-blue)"/>
+<rect x="32" y="326" width="736" height="356" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<circle cx="57" cy="351" r="4" fill="#9ece6a"/>
+<text x="68" y="356" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">One record (real numbers from a deepseek-flash call)</text>
+<text x="56.0" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">{</text>
+<text x="56.0" y="401.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="401.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;ts&quot;</text>
+<text x="101.0" y="401.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="108.5" y="401.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="116.0" y="401.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;2026-12-22T10:54:10.352Z&quot;</text>
+<text x="311.0" y="401.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;day&quot;</text>
+<text x="108.5" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="116.0" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="123.5" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;2026-12-22&quot;</text>
+<text x="213.5" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="221.0" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="243.5" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;tz&quot;</text>
+<text x="273.5" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="281.0" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="288.5" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;Australia/Sydney&quot;</text>
+<text x="423.5" y="419.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;kind&quot;</text>
+<text x="116.0" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="123.5" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="131.0" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;assistant&quot;</text>
+<text x="213.5" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="221.0" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="243.5" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;provider&quot;</text>
+<text x="318.5" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="326.0" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="333.5" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;deepseek&quot;</text>
+<text x="408.5" y="436.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="454.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="454.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;model&quot;</text>
+<text x="123.5" y="454.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="131.0" y="454.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="138.5" y="454.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;deepseek-flash&quot;</text>
+<text x="258.5" y="454.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;input&quot;</text>
+<text x="123.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="131.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="138.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">1235</text>
+<text x="168.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="176.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="198.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;output&quot;</text>
+<text x="258.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="266.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="273.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">2</text>
+<text x="281.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="288.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="311.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;cacheRead&quot;</text>
+<text x="393.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="401.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="408.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">384</text>
+<text x="431.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="438.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="461.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;cacheWrite&quot;</text>
+<text x="551.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="558.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="566.0" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0</text>
+<text x="573.5" y="471.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;cacheWrite1h&quot;</text>
+<text x="176.0" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="183.5" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="191.0" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0</text>
+<text x="198.5" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="206.0" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="228.5" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;reasoning&quot;</text>
+<text x="311.0" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="318.5" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="326.0" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0</text>
+<text x="333.5" y="489.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="506.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="506.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;listCost&quot;</text>
+<text x="146.0" y="506.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="153.5" y="506.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="161.0" y="506.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">{</text>
+<text x="56.0" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">    </text>
+<text x="86.0" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;input&quot;</text>
+<text x="138.5" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="146.0" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="153.5" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0.0003705</text>
+<text x="221.0" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="228.5" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="251.0" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;output&quot;</text>
+<text x="311.0" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="318.5" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="326.0" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0.0000024</text>
+<text x="393.5" y="524.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">    </text>
+<text x="86.0" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;cacheRead&quot;</text>
+<text x="168.5" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="176.0" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="183.5" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0.000002304</text>
+<text x="266.0" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="273.5" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="296.0" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;cacheWrite&quot;</text>
+<text x="386.0" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="393.5" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="401.0" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0</text>
+<text x="408.5" y="541.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">    </text>
+<text x="86.0" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;total&quot;</text>
+<text x="138.5" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="146.0" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="153.5" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0.000375204</text>
+<text x="236.0" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="243.5" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">}</text>
+<text x="251.0" y="559.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;cost&quot;</text>
+<text x="116.0" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="123.5" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="131.0" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#e0af68" xml:space="preserve">0.000375204</text>
+<text x="213.5" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="221.0" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">   </text>
+<text x="243.5" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;pricedBy&quot;</text>
+<text x="318.5" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="326.0" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="333.5" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">[</text>
+<text x="341.0" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">]</text>
+<text x="348.5" y="576.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="594.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="594.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;stopReason&quot;</text>
+<text x="161.0" y="594.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="168.5" y="594.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="176.0" y="594.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;stop&quot;</text>
+<text x="221.0" y="594.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="56.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve">  </text>
+<text x="71.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;sessionId&quot;</text>
+<text x="153.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="161.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="168.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;...&quot;</text>
+<text x="206.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="213.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="221.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;host&quot;</text>
+<text x="266.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="273.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="281.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;&lt;host&gt;&quot;</text>
+<text x="341.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="348.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="356.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;cwd&quot;</text>
+<text x="393.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="401.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="408.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;...&quot;</text>
+<text x="446.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">,</text>
+<text x="453.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="461.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#7aa2f7" xml:space="preserve">&quot;agent&quot;</text>
+<text x="513.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">:</text>
+<text x="521.0" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#c0caf5" xml:space="preserve"> </text>
+<text x="528.5" y="611.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#9ece6a" xml:space="preserve">&quot;pi&quot;</text>
+<text x="56.0" y="629.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#565f89" xml:space="preserve">}</text>
+<text x="56" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11.5" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">pi&#x27;s list cost per part is fixed at record time; /usage recompute re-prices it with the current rules.</text>
+<rect x="784" y="326" width="464" height="356" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<circle cx="809" cy="351" r="4" fill="#e0af68"/>
+<text x="820" y="356" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">How this cost is built</text>
+<text x="804" y="382" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">part</text>
+<text x="912" y="382" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="end" letter-spacing="0">tokens</text>
+<text x="980" y="382" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="end" letter-spacing="0">rate /M</text>
+<text x="1202" y="382" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="end" letter-spacing="0">list cost</text>
+<line x1="804" y1="390" x2="1228" y2="390" stroke="#3b4261" stroke-width="1.4"/>
+<text x="804" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">input</text>
+<text x="912" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#c0caf5" text-anchor="end" letter-spacing="0">1,235</text>
+<text x="980" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e0af68" text-anchor="end" letter-spacing="0">$0.30</text>
+<text x="1202" y="410" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9ece6a" text-anchor="end" letter-spacing="0">$0.0003705</text>
+<text x="804" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">output</text>
+<text x="912" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#c0caf5" text-anchor="end" letter-spacing="0">2</text>
+<text x="980" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e0af68" text-anchor="end" letter-spacing="0">$1.20</text>
+<text x="1202" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9ece6a" text-anchor="end" letter-spacing="0">$0.0000024</text>
+<text x="804" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">cacheRead</text>
+<text x="912" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#c0caf5" text-anchor="end" letter-spacing="0">384</text>
+<text x="980" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e0af68" text-anchor="end" letter-spacing="0">$0.006</text>
+<text x="1202" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9ece6a" text-anchor="end" letter-spacing="0">$0.000002304</text>
+<text x="804" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">cacheWrite</text>
+<text x="912" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#c0caf5" text-anchor="end" letter-spacing="0">0</text>
+<text x="980" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#e0af68" text-anchor="end" letter-spacing="0">-</text>
+<text x="1202" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#9ece6a" text-anchor="end" letter-spacing="0">$0.0000000</text>
+<line x1="804" y1="482" x2="1228" y2="482" stroke="#3b4261" stroke-width="1.4"/>
+<text x="804" y="504" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="400" fill="#c0caf5" text-anchor="start" letter-spacing="0">list cost</text>
+<text x="914" y="504" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">pi catalog + models.json</text>
+<text x="1202" y="504" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#c0caf5" text-anchor="end" letter-spacing="0">$0.000375204</text>
+<text x="804" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#9ece6a" text-anchor="start" letter-spacing="0">cost</text>
+<text x="914" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">pricing.json rules: none, x1</text>
+<text x="1202" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#9ece6a" text-anchor="end" letter-spacing="0">$0.000375204</text>
+<text x="804" y="548" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">share of tokens (1,621 total)</text>
+<rect x="804.0" y="554" width="323.0" height="15" fill="#7aa2f7"/>
+<rect x="1127.0" y="554" width="3.5" height="15" fill="#bb9af7"/>
+<rect x="1130.5" y="554" width="100.4" height="15" fill="#9ece6a"/>
+<rect x="804" y="554" width="424" height="15" rx="4" fill="none" stroke="#3b4261"/>
+<text x="804" y="583" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#7aa2f7" text-anchor="start" letter-spacing="0">input 76.2%</text>
+<text x="887.85" y="583" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#bb9af7" text-anchor="start" letter-spacing="0">output 0.1%</text>
+<text x="971.7" y="583" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9ece6a" text-anchor="start" letter-spacing="0">cacheRead 23.7%</text>
+<text x="1080.95" y="583" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">cacheWrite 0.0%</text>
+<text x="804" y="601" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">share of cost ($0.000375204)</text>
+<rect x="804.0" y="607" width="418.7" height="15" fill="#7aa2f7"/>
+<rect x="1222.7" y="607" width="3.5" height="15" fill="#bb9af7"/>
+<rect x="1226.2" y="607" width="3.5" height="15" fill="#9ece6a"/>
+<rect x="804" y="607" width="424" height="15" rx="4" fill="none" stroke="#3b4261"/>
+<text x="804" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#7aa2f7" text-anchor="start" letter-spacing="0">input 98.7%</text>
+<text x="887.85" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#bb9af7" text-anchor="start" letter-spacing="0">output 0.6%</text>
+<text x="971.7" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#9ece6a" text-anchor="start" letter-spacing="0">cacheRead 0.6%</text>
+<text x="1074.6000000000001" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">cacheWrite 0.0%</text>
+<text x="804" y="662" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">cache reads are 24% of tokens but 0.6% of cost; input dominates both.</text>
+<rect x="32" y="700" width="380" height="178" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<circle cx="57" cy="725" r="4" fill="#7dcfff"/>
+<text x="68" y="730" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">Storage</text>
+<text x="52" y="756" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#c0caf5" text-anchor="start" letter-spacing="0">~/.pi/pi-usage/</text>
+<text x="52" y="773.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">|-- ledger/</text>
+<text x="52" y="791.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">|   \-- 2026-12-22/</text>
+<text x="52" y="808.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9ece6a" text-anchor="start" letter-spacing="0">|       |-- &lt;host-A&gt;.jsonl   &lt;- this record</text>
+<text x="52" y="826.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">|       \-- &lt;host-B&gt;.jsonl</text>
+<text x="52" y="843.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">\-- backup/</text>
+<text x="52" y="861.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">    \-- recompute-&lt;time&gt;/2026-12-22/&lt;host-A&gt;.jsonl</text>
+<rect x="428" y="700" width="380" height="178" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<circle cx="453" cy="725" r="4" fill="#7aa2f7"/>
+<text x="464" y="730" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">Read path</text>
+<text x="448" y="756" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#c0caf5" text-anchor="start" letter-spacing="0">node pi-usage-ledger-worker.mjs read &lt;root&gt; &lt;day&gt;</text>
+<text x="448" y="773.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">SIGKILL after 20 s: a hung filesystem cannot</text>
+<text x="448" y="791.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">block the session; Esc cancels in the TUI.</text>
+<text x="448" y="808.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">merge: largest read per file name,</text>
+<text x="448" y="826.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">torn lines skipped, only kinds</text>
+<text x="448" y="843.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9ece6a" text-anchor="start" letter-spacing="0">assistant | compaction | branch_summary</text>
+<rect x="824" y="700" width="424" height="178" rx="10" fill="#1f2335" stroke="#3b4261" stroke-width="1"/>
+<circle cx="849" cy="725" r="4" fill="#f7768e"/>
+<text x="860" y="730" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="14.5" font-weight="700" fill="#c0caf5" text-anchor="start" letter-spacing="0">Recompute (the only writer)</text>
+<text x="844" y="756" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#c0caf5" text-anchor="start" letter-spacing="0">1. copy each changed file to backup/ first</text>
+<text x="844" y="773.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#c0caf5" text-anchor="start" letter-spacing="0">2. write temp file, rename over the original</text>
+<text x="844" y="791.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#c0caf5" text-anchor="start" letter-spacing="0">3. if the file grew, re-read and redo (max 3)</text>
+<text x="844" y="808.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">nothing changed -&gt; no backup</text>
+<text x="844" y="826.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9aa5ce" text-anchor="start" letter-spacing="0">records without a stored list cost are skipped</text>
+<text x="844" y="866" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="400" fill="#565f89" text-anchor="start" letter-spacing="0">single-write appends keep concurrent sessions safe</text>
 </svg>

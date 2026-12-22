@@ -1,5 +1,5 @@
 /**
- * usage-ledger: records the token usage of every pi model call, for later cost calculation.
+ * pi-usage-ledger: records the token usage of every pi model call, for later cost calculation.
  * pi only: no other app's usage is read or imported.
  *
  *   ~/.pi/pi-usage/ledger/<day>/<host>.jsonl   one line per model call; the file is named after the host that wrote it.
@@ -19,7 +19,7 @@
  *   (lib/pricing.mjs; docs/pricing.md), fixed when the call is recorded. The message
  *   timestamp decides time-window rules. /usage recompute re-prices stored records.
  * - /usage [YYYY-MM-DD] computes a day's per-model totals, read-only, from the local
- *   ledger, read in a worker process (lib/usage-ledger-worker.mjs) with a 20 s kill
+ *   ledger, read in a worker process (lib/pi-usage-ledger-worker.mjs) with a 20 s kill
  *   timeout so a hung filesystem never blocks the session. /usage pricing lists the
  *   prices of models you can use (Pi's resolved catalog, including models.json and tiers)
  *   and then any pricing.json rules and problems. A cancellable progress loader runs in
@@ -31,7 +31,7 @@
  * usage, and in-process extension calls (modelRegistry.complete / stream*) have no
  * ledger event and are not recorded in the daily ledger; compaction and branch-summary
  * calls are attributed to the session model.
- * Logic: lib/usage-ledger.mjs, lib/usage-ledger-worker.mjs, lib/pricing.mjs, lib/ledger-recompute.mjs.
+ * Logic: lib/pi-usage-ledger.mjs, lib/pi-usage-ledger-worker.mjs, lib/pricing.mjs, lib/ledger-recompute.mjs.
  */
 
 import { DynamicBorder, type ExtensionAPI, type ExtensionContext, getMarkdownTheme } from "@earendil-works/pi-coding-agent";
@@ -45,8 +45,8 @@ import { stageLib } from "./shared/load-lib.ts";
 
 const SELF = fileURLToPath(import.meta.url);
 const LIB = join(dirname(SELF), "lib");
-const WORKER = join(LIB, "usage-ledger-worker.mjs");
-type Core = typeof import("./lib/usage-ledger.mjs");
+const WORKER = join(LIB, "pi-usage-ledger-worker.mjs");
+type Core = typeof import("./lib/pi-usage-ledger.mjs");
 type PricingCore = typeof import("./lib/pricing.mjs");
 type RecomputeCore = typeof import("./lib/ledger-recompute.mjs");
 
@@ -92,7 +92,7 @@ export default async function (pi: ExtensionAPI) {
 	if (process.env.PI_USAGE_LEDGER === "0") return;
 	const lib = stageLib(LIB);
 	const [core, pricing, recompute] = await Promise.all([
-		lib.load<Core>("usage-ledger.mjs"),
+		lib.load<Core>("pi-usage-ledger.mjs"),
 		lib.load<PricingCore>("pricing.mjs"),
 		lib.load<RecomputeCore>("ledger-recompute.mjs"),
 	]);
@@ -114,7 +114,7 @@ export default async function (pi: ExtensionAPI) {
 			mkdirSync(dir, { recursive: true });
 			appendFileSync(join(dir, core.ledgerFileName(HOST)), JSON.stringify(rec) + "\n"); // one write: atomic append
 		} catch (err) {
-			console.error("[usage-ledger] failed to write record:", err);
+			console.error("[pi-usage-ledger] failed to write record:", err);
 		}
 	};
 

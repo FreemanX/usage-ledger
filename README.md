@@ -1,4 +1,4 @@
-# Usage Ledger
+# Pi Usage Ledger
 
 A Pi extension that records the token usage and estimated cost of every Pi model call in a local daily JSONL ledger. Inspect your session and daily totals with `/usage`, and optionally apply plan discounts, off-peak hours and promotions through pricing rules.
 
@@ -13,16 +13,16 @@ A Pi extension that records the token usage and estimated cost of every Pi model
 ## Install
 
 ```sh
-pi install git:github.com/FreemanX/usage-ledger
+pi install git:github.com/FreemanX/pi-usage-ledger
 ```
 
-The package registers its extension through `pi.extensions` (`./extensions/usage-ledger.ts`).
+The package registers its extension through `pi.extensions` (`./extensions/pi-usage-ledger.ts`).
 
 ## Usage
 
-![Real Pi TUI from a session with only usage-ledger installed, showing an OK reply and then the /usage report: this session's token cost and the day's per-model ledger table](docs/screenshot.png)
+![Real Pi TUI from a session with only pi-usage-ledger installed, showing an OK reply and then the /usage report: this session's token cost and the day's per-model ledger table](docs/screenshot.png)
 
-A real Pi session with only `usage-ledger` installed: one model call is recorded, then `/usage` shows the session token cost and the day's per-model ledger table.
+A real Pi session with only `pi-usage-ledger` installed: one model call is recorded, then `/usage` shows the session token cost and the day's per-model ledger table.
 
 The extension registers one slash command, `/usage`:
 
@@ -72,7 +72,7 @@ Pi processes on the same machine share the local file. See [Design](#design) for
 ## Requirements
 
 - Pi coding agent. The extension imports the host packages `@earendil-works/pi-coding-agent` and `@earendil-works/pi-tui`.
-- `node` on `PATH`: the extension runs `usage-ledger-worker.mjs` with `node` (not the Pi executable path, because Pi may run under Bun or as a compiled binary), and the `pricing.mjs check` CLI also runs with Node. No other npm dependencies are declared.
+- `node` on `PATH`: the extension runs `pi-usage-ledger-worker.mjs` with `node` (not the Pi executable path, because Pi may run under Bun or as a compiled binary), and the `pricing.mjs check` CLI also runs with Node. No other npm dependencies are declared.
 - Write access to `~/.pi/pi-usage/` and optional read access to the agent directory for `pricing.json`.
 - `extensions/shared/load-lib.ts` stages `lib/` in a per-user private temp directory (`0700`, verified with `process.getuid`) on POSIX so `/reload` picks up `.mjs` edits. Where `process.getuid` does not exist (such as Windows), it imports directly from `extensions/lib/` without staging (edits then require a Pi restart instead of `/reload`).
 - The ledger append model assumes single-write appends on the local filesystem holding `~/.pi/pi-usage`.
@@ -123,10 +123,10 @@ Providers that report only a total with no per-part split (for example OpenRoute
 A rule with a mistake is ignored and the others still apply. Unknown keys are mistakes too. Problems are reported by a warning at session start, in `/usage pricing`, and by the check CLI (exit 0 when clean):
 
 ```sh
-node ~/.pi/agent/git/github.com/FreemanX/usage-ledger/extensions/lib/pricing.mjs check [pricing.json]
+node ~/.pi/agent/git/github.com/FreemanX/pi-usage-ledger/extensions/lib/pricing.mjs check [pricing.json]
 ```
 
-(If installed from npm instead of git, the path is `~/.pi/agent/npm/node_modules/usage-ledger/extensions/lib/pricing.mjs`.)
+(If installed from npm instead of git, the path is `~/.pi/agent/npm/node_modules/pi-usage-ledger/extensions/lib/pricing.mjs`.)
 
 ### Environment variables
 
@@ -144,19 +144,19 @@ node ~/.pi/agent/git/github.com/FreemanX/usage-ledger/extensions/lib/pricing.mjs
 - Groups records by calendar day in the machine's time zone, detected at runtime with `Intl.DateTimeFormat().resolvedOptions().timeZone` (it honours `TZ`). The day folder and stored `tz` are fixed when a record is written.
 - Applies optional price rules from `~/.pi/agent/pricing.json` through `extensions/lib/pricing.mjs`. `/usage pricing` lists model prices plus the rules, and `/usage recompute` re-prices stored records with backups.
 - Adds `/usage` reports to Pi. The result is a rendered Markdown transcript entry (`usage-report`), not sent to the model. It starts with this session's token cost (Pi's list cost across all entries in the session, matching Pi's footer and `/session`) and then shows the day's per-model table with requests, sessions, tokens, `list cost`, `cost` and `rules`. It names the time zone used and the ledger location.
-- Reads the local ledger in a separate `node` worker (`extensions/lib/usage-ledger-worker.mjs`) with a 20 s kill timeout, so a hung filesystem does not block the session. In the TUI a cancellable progress loader shows the read status; Esc cancels.
+- Reads the local ledger in a separate `node` worker (`extensions/lib/pi-usage-ledger-worker.mjs`) with a 20 s kill timeout, so a hung filesystem does not block the session. In the TUI a cancellable progress loader shows the read status; Esc cancels.
 - Any Pi process that loads this extension appends directly to the same daily ledger file; a fork's copied history fires no events, so nothing is counted twice.
 
 ### Files and modules
 
-- `extensions/usage-ledger.ts`: Pi extension entry point and `/usage` command.
+- `extensions/pi-usage-ledger.ts`: Pi extension entry point and `/usage` command.
 - `extensions/shared/load-lib.ts`: stages `lib/` in a private temp directory on POSIX for `/reload`, or imports directly where `process.getuid` is unavailable.
-- `extensions/lib/usage-ledger.mjs`: ledger and report logic.
-- `extensions/lib/usage-ledger-worker.mjs`: reads the local ledger in a separate `node` process.
+- `extensions/lib/pi-usage-ledger.mjs`: ledger and report logic.
+- `extensions/lib/pi-usage-ledger-worker.mjs`: reads the local ledger in a separate `node` process.
 - `extensions/lib/ledger-recompute.mjs`: backup and atomic rewrite for `/usage recompute`.
 - `extensions/lib/pricing.mjs`: pricing rules and the `check` CLI.
 - `docs/pricing.md`, `docs/architecture.svg`, `docs/screenshot.png`: pricing reference and visuals.
-- Tests (`npm test`): `extensions/lib/pricing.test.mjs`, `usage-ledger.test.mjs`, `usage-ledger-worker.test.mjs`, `append-atomicity.test.mjs`, and `extensions/usage-ledger.test.mjs`.
+- Tests (`npm test`): `extensions/lib/pricing.test.mjs`, `pi-usage-ledger.test.mjs`, `pi-usage-ledger-worker.test.mjs`, `append-atomicity.test.mjs`, and `extensions/pi-usage-ledger.test.mjs`.
 
 ### Ledger format
 

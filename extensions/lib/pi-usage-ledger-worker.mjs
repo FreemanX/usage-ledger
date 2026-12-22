@@ -1,12 +1,12 @@
 /**
- * usage-ledger worker: ledger reads happen here, in a separate node process the
+ * pi-usage-ledger worker: ledger reads happen here, in a separate node process the
  * extension runs with a kill timeout (execFile `timeout`), so a hung filesystem can
  * never block a pi session.
  *
- *   node usage-ledger-worker.mjs read <root> <day>
+ *   node pi-usage-ledger-worker.mjs read <root> <day>
  *       print {status, files: [{name, content}]} for one location's ledger/<day>
  *
- * Tests: node usage-ledger-worker.test.mjs
+ * Tests: node pi-usage-ledger-worker.test.mjs
  */
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -50,6 +50,6 @@ function read(root, day) {
 const [cmd, ...args] = process.argv.slice(2);
 if (cmd === "read" && args.length === 2) process.stdout.write(JSON.stringify(read(args[0], args[1])));
 else {
-  console.error("usage: usage-ledger-worker.mjs read <root> <day>");
+  console.error("usage: pi-usage-ledger-worker.mjs read <root> <day>");
   process.exit(2);
 }
